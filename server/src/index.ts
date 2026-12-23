@@ -20,14 +20,14 @@ import { rateLimit } from './rateLimit.ts'
 export const app = new Hono()
 const PALMPAY_NOTIFY_PATH = '/api/palmpay/notify'
 const siteUrl = (c: { req: { url: string } }) => process.env.SITE_URL ?? new URL(c.req.url).origin
-// Content Security Policy: the browser runs only the site's own script and loads nothing from other sites, so even an
+// Content Security Policy: the browser runs only the site's own script and loads nothing from other sites (except the Google map on Contact), so even an
 // injected <script> would not run, and no other site can show these pages in a frame (clickjacking). Product photos
 // may be https links. Admin pages carry small inline scripts of their own, so they also allow inline scripts.
 const csp = (inlineScripts: boolean) => secureHeaders({
   contentSecurityPolicy: {
     defaultSrc: ["'self'"], scriptSrc: inlineScripts ? ["'self'", "'unsafe-inline'"] : ["'self'"],
     styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", 'data:', 'blob:', 'https:'], fontSrc: ["'self'", 'data:'],
-    connectSrc: ["'self'"], objectSrc: ["'none'"], baseUri: ["'self'"], formAction: ["'self'"], frameAncestors: ["'none'"],
+    connectSrc: ["'self'"], frameSrc: ['https://www.google.com', 'https://maps.google.com'], objectSrc: ["'none'"], baseUri: ["'self'"], formAction: ["'self'"], frameAncestors: ["'none'"],
   },
   xFrameOptions: 'DENY', referrerPolicy: 'strict-origin-when-cross-origin',
 })
