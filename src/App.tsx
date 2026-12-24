@@ -16,7 +16,7 @@ import { ProductPage } from './pages/ProductPage'
 import { Wholesale } from './pages/Wholesale'
 import { About } from './pages/About'
 
-const titles: Record<string, string> = { '/shop': 'Shop all products', '/wholesale': 'Bulk & wholesale prices', '/about': 'About us', '/contact': 'Contact us', '/checkout': 'Checkout', '/order': 'Your order', '/privacy': 'Privacy policy', '/terms': 'Terms & conditions', '/account': 'Your account', '/account/orders': 'Your orders', '/account/addresses': 'Saved addresses', '/account/favourites': 'Favourites', '/account/settings': 'Account settings', '/account/verify': 'Confirm email', '/account/reset': 'Reset password' }
+const titles: Record<string, string> = { '/shop': 'Shop all products', '/wholesale': 'Bulk & wholesale prices', '/about': 'About us', '/contact': 'Contact us', '/checkout': 'Checkout', '/order': 'Your order', '/returns': 'Return & refund policy', '/privacy': 'Privacy policy', '/terms': 'Terms & conditions', '/account': 'Your account', '/account/orders': 'Your orders', '/account/addresses': 'Saved addresses', '/account/favourites': 'Favourites', '/account/settings': 'Account settings', '/account/verify': 'Confirm email', '/account/reset': 'Reset password' }
 
 function Page() {
   const { path, hash } = useLocation()

@@ -206,6 +206,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   '/contact': { title: 'Contact us | Atmonsur Store',
     description: 'Call, WhatsApp or email Atmonsur, or visit our store on Iraye Road, opposite Epe Grammar School, Epe, Lagos. Ask about stock, prices, bulk orders and delivery.' },
   '/privacy': { title: 'Privacy policy | Atmonsur Store', description: 'How Atmonsur Multiglobal Resources Ltd collects, uses and protects your information when you shop with us.' },
+  '/returns': { title: 'Return & refund policy | Atmonsur Store', description: 'How to return damaged, wrong or unwanted goods to Atmonsur in Epe, Lagos, and when you get your replacement or refund.' },
   '/terms': { title: 'Terms & conditions | Atmonsur Store', description: 'The terms for ordering from Atmonsur: prices, payment before delivery, delivery and pickup, and returns.' },
 }
 // The business itself, for Google: links the website to the Atmonsur listing on Search and Maps.

@@ -61,7 +61,7 @@ export async function productPage(id: number) {
 
 export async function sitemap() {
   const products = await sql<{ id: number; name: string }[]>`select id, name from products where active order by sort, id`
-  const urls = ['/', '/shop', '/wholesale', '/about', '/contact', '/privacy', '/terms', ...products.map(productPath)]
+  const urls = ['/', '/shop', '/wholesale', '/about', '/contact', '/returns', '/privacy', '/terms', ...products.map(productPath)]
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(site() + u)}</loc></url>`).join('\n')}\n</urlset>\n`
 }
 
